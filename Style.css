@@ -1,0 +1,218 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #1e2530;
+  color: white;
+}
+
+.draft-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+}
+
+.team-side {
+  width: 180px;
+  background-color: #2c3442;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.blue-team {
+  border: 2px solid #277aff;
+}
+
+.red-team {
+  border: 2px solid #d93025;
+}
+
+.team-slots {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-slot {
+  height: 70px;
+  background-color: #3a4354;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.team-slot img {
+  max-height: 60px;
+  max-width: 60px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.champions-list {
+  flex-grow: 1;
+  max-width: 700px;
+}
+
+.champion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  background-color: #2a2f3d;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.champion-grid div {
+  cursor: pointer;
+  transition: transform 0.2s;
+  border-radius: 6px;
+}
+
+.champion-grid div:hover {
+  transform: scale(1.1);
+}
+
+.champion-grid img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+#ready-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 30px;
+  background-color: orange;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  color: black;
+}
+.champion-thumb {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.champion-thumb img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.winrate-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  user-select: none;
+  pointer-events: none;
+}
+/* Ajoutez ceci à votre Style.css */
+
+.champion-stats {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 4px;
+    font-size: 10px;
+    color: white;
+    border-radius: 0 0 4px 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.champion-icon:hover .champion-stats {
+    opacity: 1;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1px;
+}
+
+.stat-label {
+    font-weight: bold;
+    color: #ccc;
+}
+
+.stat-value {
+    color: white;
+}
+
+.stat-value.winrate {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.stat-value.tier {
+    font-weight: bold;
+    text-shadow: 0 0 2px currentColor;
+}
+
+/* Amélioration du container champion */
+.champion-icon {
+    position: relative;
+    overflow: visible;
+}
+
+.has-stats {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Boutons de contrôle */
+.controls {
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.control-btn {
+    padding: 5px 10px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.control-btn:hover {
+    background: #45a049;
+}
+
+.tier-filter {
+    padding: 4px 8px;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* Indicateur de chargement */
+.loading-stats {
+    color: #ccc;
+    font-style: italic;
+    font-size: 12px;
+}

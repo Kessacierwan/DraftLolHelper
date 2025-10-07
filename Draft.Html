@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Draft LOL</title>
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <div class="draft-container">
+
+    <!-- Colonne équipe Blue -->
+    <section class="team-side blue-team">
+      <h2>Blue</h2>
+      <div class="team-slots" id="blue-team-slots">
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+      </div>
+    </section>
+
+    <!-- Centre: Liste des champions -->
+    <section class="champions-list">
+      <h2>Liste des champions</h2>
+      
+      <!-- Contrôles pour les stats -->
+      <div class="controls">
+        <button class="control-btn" onclick="sortChampionsByWinrate()">Trier par Winrate</button>
+        <button class="control-btn" onclick="resetOrder()">Ordre alphabétique</button>
+        <select class="tier-filter" onchange="filterByTier(this.value)">
+          <option value="all">Tous les tiers</option>
+          <option value="S+">S+ Tier</option>
+          <option value="S">S Tier</option>
+          <option value="S-">S- Tier</option>
+          <option value="A+">A+ Tier</option>
+          <option value="A">A Tier</option>
+          <option value="A-">A- Tier</option>
+          <option value="B+">B+ Tier</option>
+          <option value="B">B Tier</option>
+          <option value="B-">B- Tier</option>
+          <option value="C+">C+ Tier</option>
+          <option value="C">C Tier</option>
+          <option value="C-">C- Tier</option>
+          <option value="D+">D+ Tier</option>
+          <option value="D">D Tier</option>
+          <option value="D-">D- Tier</option>
+        </select>
+        <span id="stats-status" class="loading-stats">Chargement des stats...</span>
+      </div>
+      
+      <div id="champion-display" class="champion-grid"></div>
+    </section>
+
+    <!-- Colonne équipe Red -->
+    <section class="team-side red-team">
+      <h2>Red</h2>
+      <div class="team-slots" id="red-team-slots">
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+        <div class="team-slot"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <button id="ready-btn">Ready</button>
+
+  <!-- Librairie PapaParse -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.3.2/papaparse.min.js"></script>
+
+  <!-- AJOUT: Script pour charger les winrates -->
+  <script>
+    let championStats = null;
+
+    // Charger les données JSON au démarrage
+    async function loadChampionStats() {
+      try {
+        const response = await fetch('champion_data.json');
+        championStats = await response.json();
+        console.log('Stats chargées:', Object.keys(championStats.champions).length, 'champions');
+        document.getElementById('stats-status').textContent = 'Stats chargées !';
+        
+        // Améliorer les champions déjà affichés
+        if (window.enhanceAllChampions) {
+          window.enhanceAllChampions();
+        }
+      } catch (error) {
+        console.error('Erreur chargement stats:', error);
+        document.getElementById('stats-status').textContent = 'Erreur de chargement';
+      }
+    }
+
+    // Fonction globale pour récupérer les stats
+    window.getChampionStats = function(apiName) {
+      if (!championStats || !apiName) return null;
+      return championStats.champions[apiName.toLowerCase()] || null;
+    };
+
+    // Fonctions de contrôle
+    window.sortChampionsByWinrate = function() {
+      const grid = document.getElementById('champion-display');
+      const champions = Array.from(grid.children);
+      
+      champions.sort((a, b) => {
+        const aWinrate = parseFloat(a.dataset.winrate) || 0;
+        const bWinrate = parseFloat(b.dataset.winrate) || 0;
+        return bWinrate - aWinrate;
+      });
+      
+      champions.forEach(champion => grid.appendChild(champion));
+    };
+
+    window.resetOrder = function() {
+      const grid = document.getElementById('champion-display');
+      const champions = Array.from(grid.children);
+      
+      champions.sort((a, b) => {
+        const aName = a.dataset.championName || '';
+        const bName = b.dataset.championName || '';
+        return aName.localeCompare(bName);
+      });
+      
+      champions.forEach(champion => grid.appendChild(champion));
+    };
+
+    window.filterByTier = function(targetTier) {
+      const champions = document.querySelectorAll('#champion-display .champion-icon');
+      
+      champions.forEach(champion => {
+        const tier = champion.dataset.tier;
+        if (targetTier === 'all' || tier === targetTier) {
+          champion.style.display = 'block';
+        } else {
+          champion.style.display = 'none';
+        }
+      });
+    };
+
+    // Charger au démarrage
+    document.addEventListener('DOMContentLoaded', loadChampionStats);
+  </script>
+
+  <!-- Vos scripts existants -->
+  <script src="FetchChampions.js"></script>
+  <script src="DraftLogic.js"></script>
+
+</body>
+</html>
